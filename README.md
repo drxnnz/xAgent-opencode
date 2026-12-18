@@ -35,6 +35,29 @@ This tool writes agents into your own OpenCode setup. Review every
 agent file, permission preset, and config change before applying it.
 If you do not agree with this, do not use it.
 
+Forks, copies, and modifications are welcome under the MIT license
+(see LICENSE). Anything built from a fork is the fork maintainer's own
+responsibility: the original author is not responsible for forks,
+downstream copies, or changes made by others.
+
+This project is shared in good faith to help people build and manage
+their own OpenCode agents. It is not intended to harm anyone or to
+enable wrongdoing, and any misuse is solely the responsibility of the
+person doing it.
+
+## Secrets warning
+
+Never type passwords, API keys, tokens, or other secrets into a
+prompt, an agent system prompt, an agent file, a profile, or a chat
+with a model. Prompts and agent files are sent to your model provider
+and may end up in logs, session history, backups, or shared sessions.
+Keep secrets in environment variables instead (referenced as
+`{env:NAME}` where OpenCode supports it) or in your provider's own
+credential store. XAgent's Strict preset also asks before reading
+`.env` files for the same reason. If a secret was pasted into a
+prompt, saved in an agent file, or committed to a repo, treat it as
+compromised and rotate it.
+
 ## Why an "Evil" agent?
 
 XAgent's headline use case is installing an agent named **Evil**: a primary

@@ -24,6 +24,15 @@ explicitly labelled and requires typing `DELETE`.
 Config edits are span edits validated by a JSONC parser before writing. If
 validation fails, the original file is left in place.
 
+## Secrets
+
+Never put passwords, API keys, or tokens in prompts, agent files,
+profiles, or chats with a model. They can be sent to your provider
+and stored in logs, history, or backups. Use environment variables
+(for example `{env:NAME}` where supported) or your provider's
+credential store instead. If a secret was pasted or committed, treat
+it as compromised and rotate it.
+
 ## Scan results
 
 Dated Microsoft Defender and VirusTotal results for release artifacts,
