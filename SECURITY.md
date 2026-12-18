@@ -32,6 +32,13 @@ with SHA-256 hashes and a static source audit, are published in
 verify the hash of your download against that page and against the
 digest on the release asset.
 
+## Disclaimer
+
+XAgent is independent and is not affiliated with OpenCode or
+anomalyco/opencode. Use is at your own risk; the author and
+contributors are not liable for damages or consequences arising from
+use or misuse. See the Disclaimer section in `README.md`.
+
 ## Reporting a vulnerability
 
 Open an issue with:

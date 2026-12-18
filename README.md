@@ -15,6 +15,26 @@ memorize. This is the compiled successor to the `legacy/script.bat` prototype.
   **install under a different name**.
 - `Evil` is the default agent name and the default profile. Any name/profile works.
 
+## Disclaimer
+
+XAgent is an independent community project. It is not affiliated with,
+endorsed by, or sponsored by OpenCode, anomalyco/opencode, or any
+model/provider mentioned here. OpenCode is a trademark of its
+respective owner; it is named in this repo only to describe what
+XAgent installs agents into.
+
+Use at your own risk. The author and contributors are not liable for
+any damages, losses, claims, or consequences arising from downloading,
+installing, configuring, or using this tool, or from any agent, prompt,
+permission setting, or output produced with it. You are solely
+responsible for your own configuration, prompts, models, and accounts,
+and for complying with applicable laws and with the terms of your
+model/API providers.
+
+This tool writes agents into your own OpenCode setup. Review every
+agent file, permission preset, and config change before applying it.
+If you do not agree with this, do not use it.
+
 ## Why an "Evil" agent?
 
 XAgent's headline use case is installing an agent named **Evil**: a primary
