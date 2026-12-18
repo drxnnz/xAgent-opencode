@@ -1,0 +1,17 @@
+# Build output
+dist/
+bin/
+obj/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Local test sandboxes
+.xagent-test/

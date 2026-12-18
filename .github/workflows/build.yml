@@ -1,0 +1,69 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and self-test
+        shell: powershell
+        run: .\build\build.ps1 -Test
+      - name: Package
+        shell: powershell
+        run: .\build\package.ps1
+      - name: Upload binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: xagent-windows
+          path: |
+            dist/xagent.exe
+            dist/*.zip
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Mono
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mono-devel
+      - name: Build and self-test
+        run: sh build/build.sh
+      - name: Launcher check
+        run: dist/xagent --doctor
+      - name: Headless UI checks
+        run: |
+          mono dist/xagent.exe --uitest
+          mono dist/xagent.exe --snapshot Help > /dev/null
+          mono dist/xagent.exe --snapshot Agents > /dev/null
+      - name: Package
+        run: sh build/package.sh
+      - name: Upload binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: xagent-linux-mono
+          path: |
+            dist/xagent
+            dist/xagent.exe
+            dist/*.tar.gz
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes
+          find artifacts -type f \( -name '*.zip' -o -name '*.tar.gz' \) -exec gh release upload "$GITHUB_REF_NAME" {} --clobber \;
