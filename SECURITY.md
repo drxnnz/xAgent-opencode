@@ -24,6 +24,14 @@ explicitly labelled and requires typing `DELETE`.
 Config edits are span edits validated by a JSONC parser before writing. If
 validation fails, the original file is left in place.
 
+## Scan results
+
+Dated Microsoft Defender and VirusTotal results for release artifacts,
+with SHA-256 hashes and a static source audit, are published in
+`docs/MALWARE-SCAN.md`. A scan result is evidence, not a guarantee:
+verify the hash of your download against that page and against the
+digest on the release asset.
+
 ## Reporting a vulnerability
 
 Open an issue with:
