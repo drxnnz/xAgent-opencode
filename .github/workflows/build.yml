@@ -21,7 +21,7 @@ jobs:
           name: xagent-windows
           path: |
             dist/xagent.exe
-            dist/*.zip
+            dist/windows/*.zip
 
   linux:
     runs-on: ubuntu-latest
@@ -45,11 +45,11 @@ jobs:
       - name: Upload binary
         uses: actions/upload-artifact@v4
         with:
-          name: xagent-linux-mono
+          name: xagent-linux
           path: |
             dist/xagent
             dist/xagent.exe
-            dist/*.tar.gz
+            dist/linux/*.tar.gz
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')

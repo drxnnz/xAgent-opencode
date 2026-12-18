@@ -15,14 +15,14 @@ if [ ! -f "$ROOT/dist/xagent.exe" ] || [ ! -f "$ROOT/dist/xagent" ]; then
     exit 1
 fi
 
-STAGE="$ROOT/dist/package/xagent-$VERSION-linux"
+STAGE="$ROOT/dist/linux/xagent-$VERSION-linux"
 rm -rf "$STAGE"
 mkdir -p "$STAGE"
 cp "$ROOT/dist/xagent" "$ROOT/dist/xagent.exe" "$ROOT/README.md" "$ROOT/LICENSE" "$STAGE/"
 chmod +x "$STAGE/xagent"
 
-TARBALL="$ROOT/dist/xagent-$VERSION-linux.tar.gz"
+TARBALL="$ROOT/dist/linux/xagent-$VERSION-linux.tar.gz"
 rm -f "$TARBALL"
-tar -C "$ROOT/dist/package" -czf "$TARBALL" "xagent-$VERSION-linux"
+tar -C "$ROOT/dist/linux" -czf "$TARBALL" "xagent-$VERSION-linux"
 
 echo "Wrote $TARBALL"

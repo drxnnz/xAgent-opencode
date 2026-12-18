@@ -292,7 +292,7 @@ build/                    build.ps1, build.bat, make-icon.ps1
 assets/                   xagent.ico (embedded application icon)
 docs/                     architecture and agent-format notes
 legacy/                   the original batch prototype, kept for reference
-dist/                     build output (gitignored)
+dist/                     build output (gitignored); packages in dist/windows/ and dist/linux/
 ```
 
 ## FAQ

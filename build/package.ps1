@@ -16,7 +16,7 @@ if ([string]::IsNullOrWhiteSpace($Version)) {
     }
 }
 
-$stage = Join-Path $root "dist\package\xagent-$Version-windows"
+$stage = Join-Path $root "dist\windows\xagent-$Version-windows"
 if (Test-Path $stage) {
     Remove-Item $stage -Recurse -Force
 }
@@ -26,10 +26,10 @@ Copy-Item $exe $stage
 Copy-Item (Join-Path $root "README.md") $stage
 Copy-Item (Join-Path $root "LICENSE") $stage
 
-$zip = Join-Path $root "dist\xagent-$Version-windows.zip"
+$zip = Join-Path $root "dist\windows\xagent-$Version-windows.zip"
 if (Test-Path $zip) {
     Remove-Item $zip -Force
 }
-Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zip
+Compress-Archive -Path $stage -DestinationPath $zip
 
 Write-Host "Wrote $zip"

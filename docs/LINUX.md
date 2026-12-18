@@ -44,7 +44,7 @@ Create a release archive:
 
 ```text
 sh build/package.sh
-# dist/xagent-3.0.0-linux.tar.gz
+# dist/linux/xagent-3.0.0-linux.tar.gz
 ```
 
 The release workflow attaches that archive (and the Windows zip) to a tag.
