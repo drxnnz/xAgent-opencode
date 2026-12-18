@@ -46,7 +46,7 @@ namespace XAgent.UI
 
             string profileId = Find("profile").Value.ToLowerInvariant();
             if (Array.IndexOf(ProfileCatalog.Ids, profileId) < 0)
-                profileId = "full";
+                profileId = "evil";
             Find("profile").Value = profileId;
 
             string mode = Find("mode").Value.ToLowerInvariant();
@@ -76,7 +76,7 @@ namespace XAgent.UI
         private string CurrentProfileId()
         {
             Field profile = Find("profile");
-            return profile == null ? "full" : profile.Value;
+            return profile == null ? "evil" : profile.Value;
         }
 
         public override void Draw(App app, Frame frame, Rect area, bool focused)

@@ -13,7 +13,35 @@ memorize. This is the compiled successor to the `legacy/script.bat` prototype.
 - Restorable, timestamped backup store and a readable activity log.
 - Existing agent names are never silently replaced: you choose **replace** or
   **install under a different name**.
-- `Evil` is only the default name. Any name is accepted.
+- `Evil` is the default agent name and the default profile. Any name/profile works.
+
+## Why an "Evil" agent?
+
+XAgent's headline use case is installing an agent named **Evil**: a primary
+coding agent with a direct, execute-first working style — less hedging,
+preamble, and refusal-style filler on legitimate development and security
+testing work in your own environment, more answers and artifacts. The
+**Evil** profile is pre-selected for new installs, and a ready-to-use copy
+ships in [`.opencode/agents/evil.md`](.opencode/agents/evil.md).
+
+How this differs from forks such as
+[winmin/evil-opencode](https://github.com/winmin/evil-opencode): that project
+ships a patched OpenCode binary built from upstream source. XAgent does not
+patch OpenCode at all. It installs standard Markdown agents that current
+OpenCode (V2) discovers natively:
+
+- Locations: `~/.config/opencode/agents/<name>.md` or
+  `.opencode/agents/<name>.md`
+- Frontmatter: `description`, `mode`, `model`, `steps`, and
+  `permissions: [{action, resource, effect}]` — no legacy V1 fields
+  (`temperature`, `tools`, `prompt`, `permission`, ...) are emitted
+- Body: the agent's system prompt
+
+Verified against OpenCode `v2.5.1` and the
+[OpenCode V2 agent docs](https://opencode.ai/docs/agents). A custom agent
+prompt shapes working style and task focus; it does not change your
+model/provider's policies, and the permission preset you choose in XAgent
+still gates shell, edit, and web access.
 
 ## Requirements
 
@@ -288,6 +316,7 @@ src/
   Program.cs              CLI entry points
   Core/                   discovery, JSONC editing, install, backup, self-test
   UI/                     console, frame renderer, modals, screens
+.opencode/agents/evil.md  bundled Evil agent (current OpenCode V2 format)
 build/                    build.ps1, build.bat, make-icon.ps1
 assets/                   xagent.ico (embedded application icon)
 docs/                     architecture and agent-format notes

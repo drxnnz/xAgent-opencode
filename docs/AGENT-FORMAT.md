@@ -35,7 +35,7 @@ Inline agents live under `agents` in any config file:
 
 ```markdown
 ---
-description: "XAgent-managed agent (Full profile)"
+description: "XAgent-managed agent (Evil profile)"
 mode: primary
 model: opencode/muse-ember-1.1-free
 steps: 50
@@ -48,7 +48,7 @@ permissions:
 You are XAgent, a direct, answer-first coding agent.
 ...
 
-<!-- xagent:managed v3.0.0 -->
+<!-- xagent:managed v3.1.0 -->
 ```
 
 The body is the agent's system prompt. The trailing HTML comment is the managed
@@ -73,6 +73,7 @@ XAgent does not write legacy V1 fields such as `temperature`, `tools`,
 
 | Profile | Purpose |
 | --- | --- |
+| **Evil** | Default. Direct, low-friction, execute-first working style with minimal hedging. |
 | **Full** | Format, tool-loop, craft and behavior guidance for coding work. |
 | **Minimal** | A short, low-noise prompt. |
 | **Custom** | Your own prompt, editable in Profiles or the Install form. |
@@ -100,8 +101,13 @@ A__B  C         -> a-b-c
 ```
 
 ASCII letters and digits are kept, everything else becomes `-`, runs collapse,
-and the result is trimmed. `Evil` is only the default prefill; it has no special
-meaning.
+and the result is trimmed. `Evil` is the default prefill and the default
+profile name; any other name or profile works the same way.
+
+A ready-to-install Evil agent in this format ships at
+`.opencode/agents/evil.md` (Strict permissions). Copy it to
+`~/.config/opencode/agents/evil.md` for all projects, or install it through
+XAgent with the Evil profile and your preferred permission preset.
 
 ## Collisions
 

@@ -136,6 +136,19 @@ namespace XAgent.Core
             fields.TryGetValue("mode", out mode);
             Check("content frontmatter parses", mode == "primary", ref passed, ref failed);
             Check("content permission count", permissions == 7, ref passed, ref failed);
+
+            ProfileDefinition evil = ProfileCatalog.Get("evil", null);
+            Check("evil profile exists", evil != null && evil.Id == "evil" && ProfileCatalog.NameOf("evil") == "Evil", ref passed, ref failed);
+
+            InstallOptions evilOptions = new InstallOptions();
+            evilOptions.Name = "Evil";
+            evilOptions.ProfileId = "evil";
+            evilOptions.Mode = "primary";
+            evilOptions.Prompt = evil == null ? "" : evil.Prompt;
+            evilOptions.Permissions = PermissionPreset.Strict;
+            string evilContent = Installer.BuildContent(evilOptions, "3.1.0");
+            Check("evil content has prompt", evilContent.IndexOf("You are Evil", StringComparison.Ordinal) >= 0, ref passed, ref failed);
+            Check("evil content has marker", evilContent.IndexOf("xagent:managed v3.1.0", StringComparison.Ordinal) >= 0, ref passed, ref failed);
         }
 
         private static void TestLabels(ref int passed, ref int failed)

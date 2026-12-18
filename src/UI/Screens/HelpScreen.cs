@@ -403,7 +403,7 @@ namespace XAgent.UI
                 permanently: no backup, type DELETE
 
 # INSTALLING
-  Evil is only the default name. Any name works; the file is
+  Evil is the default name and default profile. Any name works; the file is
   <slug>.md and the slug becomes the agent ID.
 
   If the ID already exists you choose:

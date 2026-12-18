@@ -190,7 +190,7 @@ namespace XAgent.Core
     public sealed class InstallOptions
     {
         public string Name = "Evil";
-        public string ProfileId = "full";
+        public string ProfileId = "evil";
         public string Mode = "primary";
         public string Model = "";
         public string Steps = "";

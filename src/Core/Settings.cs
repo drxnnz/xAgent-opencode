@@ -13,7 +13,7 @@ namespace XAgent.Core
         public string AgentDirectoryOverride = "";
         public int BackupRetentionDays = 30;
         public bool ConfirmDestructive = true;
-        public string LastProfile = "full";
+        public string LastProfile = "evil";
         public string CustomPrompt = "";
         public string DefaultMode = "primary";
         public bool ShowManagedOnly;

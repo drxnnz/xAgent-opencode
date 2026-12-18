@@ -1,5 +1,24 @@
 # Changelog
 
+## 3.1.0 - 2026-12-18
+
+### Added
+
+- Built-in **Evil** profile: direct, low-friction, execute-first working
+  style. It is the default profile for new installs and new settings;
+  a saved `full` preference is preserved.
+- Bundled `.opencode/agents/evil.md`: ready-to-use Evil agent in the
+  current OpenCode V2 Markdown format (Strict permissions).
+- README "Why an Evil agent?" section, including how this differs from
+  patched-binary forks such as winmin/evil-opencode: XAgent installs
+  standard V2 agents into a stock, current OpenCode (verified with
+  OpenCode v2.5.1) and does not patch the OpenCode binary.
+
+### Changed
+
+- Packages are organized under `dist/windows/` and `dist/linux/`, and
+  both archives carry a matching versioned top folder.
+
 ## 3.0.0 - 2026-12-18
 
 Complete rewrite of the batch prototype as a compiled C# TUI.
