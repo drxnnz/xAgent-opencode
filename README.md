@@ -99,6 +99,10 @@ dist/xagent
 On first launch you land on Dashboard. Press `i` (or choose Install Agent) to
 create your first agent, and `F1` any time for the key reference.
 
+New to XAgent or to OpenCode agents? Follow the beginner tutorial in
+[docs/GETTING-STARTED.md](docs/GETTING-STARTED.md): download, install
+Evil, use it in OpenCode, manage and undo - step by step.
+
 Build it yourself:
 
 ```text
