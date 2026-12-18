@@ -4,8 +4,7 @@
 
 ### Added
 
-- CI style gate (`build/check-no-emdash.sh`): fails the build if an em
-  dash appears anywhere in repo text.
+- Repo text rule: no em dashes anywhere, hyphens only.
 
 ### Fixed
 

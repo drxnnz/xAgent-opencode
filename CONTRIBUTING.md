@@ -32,7 +32,6 @@ drives every screen with safe keys to catch crashes in draw and key handling.
   explicitly chose permanent delete.
 - Text style: no em dashes anywhere in this repo - docs, comments, UI strings
   and agent prompts included. Use a plain hyphen when a dash is needed.
-  `build/check-no-emdash.sh` enforces this in CI.
 
 ## Adding a screen
 
