@@ -67,4 +67,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes
-          find artifacts -type f \( -name '*.zip' -o -name '*.tar.gz' \) -exec gh release upload "$GITHUB_REF_NAME" {} --clobber \;
+          VERSION=${GITHUB_REF_NAME#v}
+          mkdir release-assets
+          find artifacts -type f \( -name '*.zip' -o -name '*.tar.gz' \) -exec cp {} release-assets/ \;
+          cp artifacts/xagent-windows/xagent.exe "release-assets/xagent-$VERSION-windows.exe"
+          cp artifacts/xagent-linux/xagent.exe "release-assets/xagent-$VERSION-linux.exe"
+          cp artifacts/xagent-linux/xagent "release-assets/xagent-$VERSION-linux"
+          gh release upload "$GITHUB_REF_NAME" release-assets/* --clobber

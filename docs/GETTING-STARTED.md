@@ -21,9 +21,11 @@ confirm an Install, Edit, Delete, or Restore action.
 Windows:
 
 1. Open the [latest release](https://github.com/drxnnz/xAgent-opencode/releases/latest).
-2. Download `xagent-<version>-windows.zip` and extract it anywhere.
-3. Run `xagent-<version>-windows\xagent.exe`. No installer, no admin
-   rights needed.
+2. Download `xagent-<version>-windows.zip` and extract it anywhere,
+   or download the single file `xagent-<version>-windows.exe` if you
+   do not want the zip.
+3. Run `xagent-<version>-windows\xagent.exe` (or the direct `.exe`).
+   No installer, no admin rights needed.
 
 If Windows SmartScreen warns because the binary is unsigned: click
 **More info**, check the file hash against
@@ -36,6 +38,13 @@ Linux/macOS:
 tar -xzf xagent-<version>-linux.tar.gz
 ./xagent-<version>-linux/xagent
 ```
+
+Single-file Linux options from the release page:
+`mono xagent-<version>-linux.exe` runs the assembly directly. The
+optional `xagent-<version>-linux` launcher script expects a sibling
+file named exactly `xagent.exe`, so rename the downloaded `.exe` to
+`xagent.exe`, put both files in one folder, `chmod +x` the launcher,
+and run it from there.
 
 If it complains about Mono, install the runtime first, for example
 `sudo apt install mono-runtime` on Debian/Ubuntu.

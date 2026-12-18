@@ -346,16 +346,18 @@ with .NET Framework 4.x, so a clean Windows machine can build it.
 
 **Windows**: `xagent.exe` is portable - one file, no installer, no registry, no
 service. A setup package would only add shortcuts, uninstall and auto-update
-plumbing. The better default is a portable zip (built by `build/package.ps1`,
-attached to releases) and later a Scoop/winget manifest. Unsigned binaries get
-SmartScreen warnings either way.
+plumbing. The better default is a portable zip or the single-file exe
+(built by `build/package.ps1`, attached to releases) and later a
+Scoop/winget manifest. Unsigned binaries get SmartScreen warnings
+either way.
 
 **Scan results:** release artifacts are scanned before posting - see
 [docs/MALWARE-SCAN.md](docs/MALWARE-SCAN.md) for Defender and
 VirusTotal results, SHA-256 hashes, and a static source audit.
 
 **Linux/macOS**: `build/package.sh` produces the `xagent` launcher plus
-`xagent.exe` tarball, run with Mono. Distro-native packages can come later; they
+`xagent.exe` tarball, run with Mono. Releases also attach the assembly
+and launcher as direct single files. Distro-native packages can come later; they
 would just wrap the same files and depend on `mono-runtime`. Linux x64 glibc is
 CI-tested; ARM, musl and macOS are best-effort. See
 [docs/LINUX.md](docs/LINUX.md).
