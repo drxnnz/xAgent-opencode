@@ -48,7 +48,7 @@ permissions:
 You are XAgent, a direct, answer-first coding agent.
 ...
 
-<!-- xagent:managed v3.1.0 -->
+<!-- xagent:managed v3.1.1 -->
 ```
 
 The body is the agent's system prompt. The trailing HTML comment is the managed

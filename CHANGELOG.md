@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.1.1 - 2026-12-18
+
+### Added
+
+- CI style gate (`build/check-no-emdash.sh`): fails the build if an em
+  dash appears anywhere in repo text.
+
+### Fixed
+
+- Replaced all em dashes in README and the bundled Evil agent with
+  hyphens. Repo rule from now on: no em dashes, use a hyphen.
+
 ## 3.1.0 - 2026-12-18
 
 ### Added

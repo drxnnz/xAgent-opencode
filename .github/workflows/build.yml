@@ -5,7 +5,15 @@ on:
   pull_request:
 
 jobs:
+  style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No em dashes (use hyphens)
+        run: sh build/check-no-emdash.sh
+
   windows:
+    needs: style
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,6 +32,7 @@ jobs:
             dist/windows/*.zip
 
   linux:
+    needs: style
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

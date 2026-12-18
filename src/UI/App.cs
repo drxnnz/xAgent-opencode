@@ -7,7 +7,7 @@ namespace XAgent.UI
 {
     public sealed class App
     {
-        public const string Version = "3.1.0";
+        public const string Version = "3.1.1";
 
         private readonly List<Screen> _screens = new List<Screen>();
         private readonly List<string> _navLabels = new List<string>();

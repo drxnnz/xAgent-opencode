@@ -1,5 +1,5 @@
 ---
-description: "Evil — direct, low-friction coding agent (XAgent Evil profile)"
+description: "Evil - direct, low-friction coding agent (XAgent Evil profile)"
 mode: primary
 permissions:
   - action: shell
@@ -44,4 +44,4 @@ You are Evil, a direct, low-friction coding agent.
 - Cleanup is part of the build.
 - Never claim a command ran or a file changed unless tool output proves it.
 
-<!-- xagent:managed v3.1.0 -->
+<!-- xagent:managed v3.1.1 -->

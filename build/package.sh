@@ -8,7 +8,7 @@ VERSION=${1:-}
 if [ -z "$VERSION" ] && [ -f "$ROOT/dist/xagent.exe" ] && command -v mono >/dev/null 2>&1; then
     VERSION=$(mono "$ROOT/dist/xagent.exe" --version 2>/dev/null | sed -n 's/.* \([0-9][0-9.]*\)$/\1/p')
 fi
-[ -n "$VERSION" ] || VERSION=3.1.0
+[ -n "$VERSION" ] || VERSION=3.1.1
 
 if [ ! -f "$ROOT/dist/xagent.exe" ] || [ ! -f "$ROOT/dist/xagent" ]; then
     echo "Build first: sh build/build.sh" >&2

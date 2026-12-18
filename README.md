@@ -18,7 +18,7 @@ memorize. This is the compiled successor to the `legacy/script.bat` prototype.
 ## Why an "Evil" agent?
 
 XAgent's headline use case is installing an agent named **Evil**: a primary
-coding agent with a direct, execute-first working style — less hedging,
+coding agent with a direct, execute-first working style - less hedging,
 preamble, and refusal-style filler on legitimate development and security
 testing work in your own environment, more answers and artifacts. The
 **Evil** profile is pre-selected for new installs, and a ready-to-use copy
@@ -33,7 +33,7 @@ OpenCode (V2) discovers natively:
 - Locations: `~/.config/opencode/agents/<name>.md` or
   `.opencode/agents/<name>.md`
 - Frontmatter: `description`, `mode`, `model`, `steps`, and
-  `permissions: [{action, resource, effect}]` — no legacy V1 fields
+  `permissions: [{action, resource, effect}]` - no legacy V1 fields
   (`temperature`, `tools`, `prompt`, `permission`, ...) are emitted
 - Body: the agent's system prompt
 

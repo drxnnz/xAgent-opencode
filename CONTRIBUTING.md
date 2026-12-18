@@ -30,6 +30,9 @@ drives every screen with safe keys to catch crashes in draw and key handling.
 - Every screen must be drawable at 72x20 and survive an empty agent/config list.
 - Destructive actions need a confirmation and a backup path unless the user
   explicitly chose permanent delete.
+- Text style: no em dashes anywhere in this repo - docs, comments, UI strings
+  and agent prompts included. Use a plain hyphen when a dash is needed.
+  `build/check-no-emdash.sh` enforces this in CI.
 
 ## Adding a screen
 
