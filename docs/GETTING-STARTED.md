@@ -39,12 +39,12 @@ tar -xzf xagent-<version>-linux.tar.gz
 ./xagent-<version>-linux/xagent
 ```
 
-Single-file Linux options from the release page:
-`mono xagent-<version>-linux.exe` runs the assembly directly. The
-optional `xagent-<version>-linux` launcher script expects a sibling
-file named exactly `xagent.exe`, so rename the downloaded `.exe` to
-`xagent.exe`, put both files in one folder, `chmod +x` the launcher,
-and run it from there.
+Linux is one-archive on purpose: the tarball contains the `xagent`
+launcher script and the Mono assembly. The assembly is still named
+`xagent.exe` inside (normal for .NET/Mono CLI programs - on Linux it
+runs through Mono, it is not a Windows binary). The launcher expects
+that exact sibling filename, so the pair stays together inside the
+tarball and there is no separate direct Linux exe download.
 
 If it complains about Mono, install the runtime first, for example
 `sudo apt install mono-runtime` on Debian/Ubuntu.

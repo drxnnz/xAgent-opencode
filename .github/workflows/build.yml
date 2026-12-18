@@ -71,6 +71,4 @@ jobs:
           mkdir release-assets
           find artifacts -type f \( -name '*.zip' -o -name '*.tar.gz' \) -exec cp {} release-assets/ \;
           cp artifacts/xagent-windows/xagent.exe "release-assets/xagent-$VERSION-windows.exe"
-          cp artifacts/xagent-linux/xagent.exe "release-assets/xagent-$VERSION-linux.exe"
-          cp artifacts/xagent-linux/xagent "release-assets/xagent-$VERSION-linux"
           gh release upload "$GITHUB_REF_NAME" release-assets/* --clobber
