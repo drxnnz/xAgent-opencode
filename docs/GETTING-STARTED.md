@@ -22,7 +22,7 @@ Windows:
 
 1. Open the [latest release](https://github.com/drxnnz/xAgent-opencode/releases/latest).
 2. Download `xagent-<version>-windows.zip` and extract it anywhere,
-   or download the single file `xagent-<version>-windows.exe` if you
+   or download the single file `xagent-<version>-windows-x64.exe` if you
    do not want the zip.
 3. Run `xagent-<version>-windows\xagent.exe` (or the direct `.exe`).
    No installer, no admin rights needed.

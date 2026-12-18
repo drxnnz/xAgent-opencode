@@ -70,5 +70,5 @@ jobs:
           VERSION=${GITHUB_REF_NAME#v}
           mkdir release-assets
           find artifacts -type f \( -name '*.zip' -o -name '*.tar.gz' \) -exec cp {} release-assets/ \;
-          cp artifacts/xagent-windows/xagent.exe "release-assets/xagent-$VERSION-windows.exe"
+          cp artifacts/xagent-windows/xagent.exe "release-assets/xagent-$VERSION-windows-x64.exe"
           gh release upload "$GITHUB_REF_NAME" release-assets/* --clobber
